@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EKD Question</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        font-family: Arial, sans-serif;
+        text-align: center;
+    }
+
+    .container {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+        color: #ff4d6d;
+    }
+
+    button {
+        padding: 12px 25px;
+        margin: 10px;
+        font-size: 16px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    #yesBtn {
+        background-color: #ff4d6d;
+        color: white;
+    }
+
+    #noBtn {
+        background-color: #999;
+        color: white;
+        position: relative;
+    }
+
+    #message {
+        margin-top: 20px;
+        font-size: 18px;
+        color: #ff4d6d;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Will you be my Encouragement Kingdom Date? 💖</h1>
+    <button id="yesBtn">YES</button>
+    <button id="noBtn">NO</button>
+    <div id="message"></div>
+</div>
+
+<script>
+let yesBtn = document.getElementById("yesBtn");
+let noBtn = document.getElementById("noBtn");
+let message = document.getElementById("message");
+
+let noMessages = [
+    "Are you sure?",
+    "Umisa pa talaga",
+    "Yes na yann",
+    "Bawal mag No",
+    "Last chance"
+];
+
+let noClickCount = 0;
+let yesSize = 16;
+
+noBtn.addEventListener("click", function() {
+    if (noClickCount < noMessages.length) {
+        noBtn.innerText = noMessages[noClickCount];
+        noClickCount++;
+    }
+
+    yesSize += 10;
+    yesBtn.style.fontSize = yesSize + "px";
+    yesBtn.style.padding = (yesSize / 2) + "px " + yesSize + "px";
+});
+
+yesBtn.addEventListener("click", function() {
+    document.querySelector(".container").innerHTML = 
+        "<h1>Thanks siss! 💕</h1>";
+});
+</script>
+
+</body>
+</html>
